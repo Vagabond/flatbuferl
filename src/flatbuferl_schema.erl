@@ -847,8 +847,14 @@ extract_default(_) ->
 %% return `undefined` from this function: enum defaults get a dedicated
 %% normalisation pass (`normalize_enum_defaults`) and struct defaults
 %% don't exist in flatbuffers.
+%%
+%% A scalar declared `= null` is optional and has no default either: an
+%% absent field reads as `undefined`, and the builder writes every value it
+%% is given, the type's natural default included.
 field_default(Type, NormalizedType) ->
     case extract_default(Type) of
+        null ->
+            undefined;
         undefined ->
             %% Resolve user-facing aliases (byte → int8, int → int32, etc.)
             %% to the canonical name before looking up the natural default.
