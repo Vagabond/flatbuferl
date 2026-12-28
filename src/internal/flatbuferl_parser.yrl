@@ -47,7 +47,7 @@ attribute_def -> string                    : #{ get_value_atom('$1') => true }.
 value -> int      : get_value('$1').
 value -> float    : get_value('$1').
 value -> bool     : get_value('$1').
-value -> null     : undefined.
+value -> null     : null.
 value -> string   : get_value_bin('$1').
 value -> quote string quote : get_value_bin('$2').
 
